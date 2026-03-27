@@ -1,9 +1,36 @@
 {
   "name": "security-vibe-audit-mcp",
   "version": "0.1.0",
-  "description": "MCP security scanner for vibe-coded apps",
+  "description": "MCP security scanner for vibe-coded apps — 11 deterministic tools for auditing auth, secrets, injection, XSS, APIs, deployment, and more",
   "type": "module",
-  "private": true,
+  "license": "MIT",
+  "author": "Lawrence Kuok",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lawrencekuok/security-vibe-audit.git",
+    "directory": "mcp-server"
+  },
+  "homepage": "https://github.com/lawrencekuok/security-vibe-audit",
+  "bugs": {
+    "url": "https://github.com/lawrencekuok/security-vibe-audit/issues"
+  },
+  "keywords": [
+    "security",
+    "audit",
+    "mcp",
+    "vibe-coding",
+    "claude",
+    "scanner",
+    "secrets",
+    "xss",
+    "injection",
+    "authentication"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "bin": {
     "security-vibe-audit-mcp": "./dist/index.js"
   },

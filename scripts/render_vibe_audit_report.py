@@ -2,9 +2,11 @@
 
 import argparse
 import json
+import os
 import sys
 from typing import Any, Dict, Iterable, List
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from score_vibe_audit import enrich_payload
 
 

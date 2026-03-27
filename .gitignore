@@ -9,3 +9,7 @@ mcp-server/dist/
 
 .idea/
 .vscode/
+
+.env
+.env.local
+.env.*.local

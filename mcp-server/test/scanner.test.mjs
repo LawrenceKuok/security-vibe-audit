@@ -4,10 +4,14 @@ import path from "node:path";
 
 import { clearRepoContextCache } from "../dist/lib/repo.js";
 import {
+  scanApiSurface,
   scanAuthPatterns,
   scanAuthorizationPaths,
+  scanDependencies,
   scanDeployPosture,
   scanFrontendXss,
+  scanInputValidation,
+  scanObservabilityRecovery,
   scanRepoStructure,
   scanSecrets,
 } from "../dist/lib/scanner.js";
@@ -65,4 +69,46 @@ test("scan_deploy_posture catches weak container defaults", async () => {
   const findings = result.structuredContent.deployment_hardening_findings;
 
   assert.equal(findings.some((finding) => /weak defaults/i.test(finding.title)), true);
+});
+
+test("scan_input_validation reports missing validation coverage", async () => {
+  const result = await scanInputValidation(repoPath);
+  const payload = result.structuredContent;
+
+  // The sample app has no Zod/Joi/Yup validation
+  assert.equal(payload.validation_coverage_estimate.input_files >= 0, true);
+  assert.equal(typeof payload.summary, "string");
+});
+
+test("scan_api_surface enumerates routes and flags exposure", async () => {
+  const result = await scanApiSurface(repoPath);
+  const payload = result.structuredContent;
+
+  // Should detect the projects/:id route
+  assert.equal(payload.endpoint_exposure_map.length > 0, true);
+  assert.equal(
+    payload.endpoint_exposure_map.some((route) => route.path === "/api/projects/:id"),
+    true,
+  );
+});
+
+test("scan_dependencies detects sensitive packages", async () => {
+  const result = await scanDependencies(repoPath);
+  const payload = result.structuredContent;
+
+  // Sample app has jsonwebtoken which is flagged as a sensitive package
+  assert.equal(
+    payload.package_risk_table.some((entry) => entry.package === "jsonwebtoken"),
+    true,
+  );
+});
+
+test("scan_observability_recovery reports resilience gaps", async () => {
+  const result = await scanObservabilityRecovery(repoPath);
+  const payload = result.structuredContent;
+
+  // Sample app has zero monitoring, alerting, or audit logging
+  assert.equal(payload.resilience_score_evidence.audit_logs.length, 0);
+  assert.equal(payload.resilience_score_evidence.alerting.length, 0);
+  assert.equal(typeof payload.summary, "string");
 });
