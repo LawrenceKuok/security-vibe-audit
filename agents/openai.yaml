@@ -1,0 +1,11 @@
+interface:
+  display_name: "Security Vibe Audit"
+  short_description: "Security audits for vibe-coded apps"
+  default_prompt: "Use $security-vibe-audit to audit this app for founder-grade security risk and prioritize what to fix first."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "security-vibe-audit-scanner"
+      description: "Local security scanner MCP server for deterministic repo, auth, authz, secret, dependency, API, deploy, and smoke-test checks"
+policy:
+  allow_implicit_invocation: true

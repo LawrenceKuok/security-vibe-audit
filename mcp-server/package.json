@@ -1,0 +1,28 @@
+{
+  "name": "security-vibe-audit-mcp",
+  "version": "0.1.0",
+  "description": "MCP security scanner for vibe-coded apps",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "security-vibe-audit-mcp": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "test": "npm run build && node --test test/**/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.5",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.6.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.3"
+  }
+}
